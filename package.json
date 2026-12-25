@@ -1,0 +1,47 @@
+{
+  "name": "allwallets",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ask your AI about all your crypto wallets at once. A read-only MCP server for MetaMask, Phantom and Bitcoin wallets.",
+  "bin": {
+    "allwallets": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "wallet",
+    "metamask",
+    "phantom",
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "portfolio",
+    "muse"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@noble/hashes": "^2.5.1",
+    "@scure/base": "^2.5.1",
+    "@scure/bip32": "^2.5.0",
+    "@scure/btc-signer": "^2.5.0",
+    "viem": "^2.58.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
