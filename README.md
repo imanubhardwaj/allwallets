@@ -45,6 +45,8 @@ claude mcp add allwallets -- allwallets mcp
 
 *For many people.* The repository can be deployed to [Vercel](https://vercel.com) as it is. Set `ALLWALLETS_SECRET` to a long random value, such as the output of `openssl rand -base64 48`. Each person connects with OAuth and enters the public addresses they want to share. There's no database: the addresses are encrypted into the access key that the person's AI app holds. That also means one key can't be cancelled early. Changing the secret cancels them all.
 
+There's a hosted copy at [allwallets.vercel.app](https://allwallets.vercel.app). Its [connector documentation](docs/connector.md) covers sign-in, tools and limits.
+
 ## What it covers
 
 | | Balances | Activity | Approvals | Check before signing |
