@@ -9,7 +9,7 @@ For anyone connecting an AI app to the hosted version of allwallets.
 ## Setup
 
 1. Add the endpoint to your app. It finds the sign-in details from `/.well-known/oauth-protected-resource`.
-2. The app registers itself at `/register` (dynamic client registration), or asks us for a client ID through [GitHub issues](https://github.com/manu-sola/allwallets/issues).
+2. The app registers itself at `/register` (dynamic client registration), or asks us for a client ID through [GitHub issues](https://github.com/imanubhardwaj/allwallets/issues).
 3. The person enters up to eight public addresses on our page and chooses Connect.
 
 | | |
@@ -63,4 +63,4 @@ Each answer has readable text, and the same facts as structured data.
 
 allwallets doesn't give financial advice, and tells the AI not to suggest what to buy, sell or hold.
 
-[Privacy](https://allwallets.vercel.app/privacy) · [Terms](https://allwallets.vercel.app/terms) · [Support](https://github.com/manu-sola/allwallets/issues)
+[Privacy](https://allwallets.vercel.app/privacy) · [Terms](https://allwallets.vercel.app/terms) · [Support](https://github.com/imanubhardwaj/allwallets/issues)

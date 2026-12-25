@@ -1,5 +1,5 @@
 // The hosted version's web pages. No scripts except a check that stops recovery phrases leaving the browser.
-export const REPO = "https://github.com/manu-sola/allwallets";
+export const REPO = "https://github.com/imanubhardwaj/allwallets";
 export const MAX_WALLETS = 8;
 export const EXAMPLES = [
   { name: "Example Ethereum", address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
