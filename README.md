@@ -39,15 +39,11 @@ claude mcp add allwallets -- allwallets mcp
 
 **Other apps on your computer:** set the command to `allwallets` and the argument to `mcp`.
 
-**Web apps, such as Meta's Muse:** these need a server they can reach over the internet.
+**Web apps:** these need a server they can reach over the internet. There are two ways to run one.
 
-```sh
-allwallets serve
-```
+*Just for you.* `allwallets serve` listens on your computer only, and saves an access token in `~/.config/allwallets/config.json`. Put it behind an HTTPS address, then give the app that address, ending in `/mcp`, with the token as a bearer token. On a server, you can set `ALLWALLETS_WALLETS="main=0x…, savings=bc1…"` and `ALLWALLETS_TOKEN` instead of using the file.
 
-This listens on your computer only, and saves an access token in `~/.config/allwallets/config.json`. To use it from a web app, put it behind an HTTPS address and give the app that address, ending in `/mcp`, with the token as a bearer token. **It hasn't been tested with Muse yet**, and apps that only accept OAuth sign-in won't work.
-
-On a server, you can set `ALLWALLETS_WALLETS="main=0x…, savings=bc1…"` and `ALLWALLETS_TOKEN` instead of using the file.
+*For many people.* The repository can be deployed to [Vercel](https://vercel.com) as it is. Set `ALLWALLETS_SECRET` to a long random value, such as the output of `openssl rand -base64 48`. Each person connects with OAuth and enters the public addresses they want to share. There's no database: the addresses are encrypted into the access key that the person's AI app holds. That also means one key can't be cancelled early. Changing the secret cancels them all.
 
 ## What it covers
 
@@ -76,6 +72,8 @@ On a server, you can set `ALLWALLETS_WALLETS="main=0x…, savings=bc1…"` and `
 - Free public services can be slow or refuse requests. You can use your own nodes: `ETHEREUM_RPC_URL`, `BASE_RPC_URL`, `ARBITRUM_RPC_URL`, `OPTIMISM_RPC_URL`, `POLYGON_RPC_URL`, `BNB_RPC_URL`, `AVALANCHE_RPC_URL`, `SOLANA_RPC_URL` and `BITCOIN_API_URL` (an Esplora API).
 
 ## Privacy
+
+This is about running it yourself. The hosted version has [its own policy](src/pages.ts).
 
 Your addresses are stored on your computer, in a file only you can read. To answer questions, they're sent to public services: PublicNode, Routescan or Etherscan, Solana's public node, Blockchain.com and mempool.space. Prices come from DefiLlama, which sees which tokens you hold but not your addresses.
 
