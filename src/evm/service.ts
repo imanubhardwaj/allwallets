@@ -1,3 +1,4 @@
+import { brief } from "../http-json.ts";
 import { explain, type Explanation } from "./explain.ts";
 import { NETWORKS, isAddress, isHash } from "./networks.ts";
 import { previewMessage, previewTransaction, previewTypedData, typedDataSpenders, typedDataTokens, type Preview } from "./preview.ts";
@@ -14,9 +15,8 @@ export class ExplainError extends Error {
   }
 }
 
-// Mined transactions are immutable, so results can be cached aggressively (bounded, FIFO eviction).
-const cache = new Map<string, Explanation>();
-const MAX = 1000;
+// Mined transactions never change, but the key can include a person's address, so entries are removed after 10 minutes.
+const cache = brief<Explanation>(600_000, 1000);
 
 const PROBE_TIMEOUT_MS = 4_000;
 
@@ -79,7 +79,6 @@ export async function explainTx(req: ExplainRequest): Promise<Explanation> {
   const meta = await fetchTokenMeta(networkId, raw.logs).catch(() => ({}));
   const result = explain(raw, meta, req.perspective);
   const key = `${networkId}:${hash}:${req.perspective?.toLowerCase() ?? ""}`;
-  if (cache.size >= MAX) cache.delete(cache.keys().next().value!);
   cache.set(key, result);
   return result;
 }

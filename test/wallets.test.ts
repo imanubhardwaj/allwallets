@@ -61,3 +61,12 @@ test("picks wallets by name or address", () => {
   assert.throws(() => pick(saved, "nope"), /Saved wallets: Main, cold/);
   assert.throws(() => pick([]), /No wallets/);
 });
+
+test("short-term memory forgets on time and stays small", async (t) => {
+  const { brief } = await import("../src/http-json.ts");
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
+  const m = brief<number>(1000, 2);
+  m.set("a", 1); m.set("b", 2); m.set("c", 3);
+  assert.equal(m.get("a"), undefined); assert.equal(m.get("c"), 3); assert.equal(m.size, 2);
+  t.mock.timers.tick(1000); assert.equal(m.size, 0);
+});

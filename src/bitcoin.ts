@@ -3,7 +3,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { HDKey } from "@scure/bip32";
 import { p2pkh, p2sh, p2tr, p2wpkh } from "@scure/btc-signer";
 import { formatTokenAmount } from "./evm/explain.ts";
-import { SourceError, fetchJson, pool } from "./http-json.ts";
+import { brief, SourceError, fetchJson, pool } from "./http-json.ts";
 import type { Activity, Holding } from "./types.ts";
 
 interface Stats { funded_txo_sum: number; spent_txo_sum: number; tx_count: number }
@@ -35,7 +35,7 @@ export function addressAt(account: HDKey, kind: Kind, change: 0 | 1, index: numb
 const GAP = 20; // the standard: 20 unused addresses in a row means there are no more
 const STEP = 40, MAX_INDEX = 4000;
 interface Used { address: string; sats: number }
-const known = new Map<string, { at: number; used: Used[] }>();
+const known = brief<Used[]>(60_000, 500);
 
 /** Balances for many addresses in one request. If that service is down, falls back to asking for one at a time. */
 async function stats(addresses: string[]): Promise<(Used & { txs: number })[]> {
@@ -54,7 +54,7 @@ async function stats(addresses: string[]): Promise<(Used & { txs: number })[]> {
 /** Every address that has been used, with its balance. The extended key itself is never sent anywhere. */
 async function used(wallet: string): Promise<Used[]> {
   const hit = known.get(wallet);
-  if (hit && Date.now() - hit.at < 60_000) return hit.used;
+  if (hit) return hit;
   let result: Used[];
   if (/^[xyz]pub/.test(wallet)) {
     const account = accountKey(wallet);
@@ -69,7 +69,7 @@ async function used(wallet: string): Promise<Used[]> {
       return out;
     })).flat();
   } else result = await stats([wallet]);
-  known.set(wallet, { at: Date.now(), used: result });
+  known.set(wallet, result);
   return result;
 }
 

@@ -1,5 +1,20 @@
 // One way to fetch JSON: a time limit, retries, and a polite gap between requests to each free service.
 const GAP_MS: Record<string, number> = { "api.routescan.io": 550, "api.etherscan.io": 350, "api.mainnet-beta.solana.com": 120, "mempool.space": 250, "blockstream.info": 250, "blockchain.info": 250 };
+/** Remembers something briefly. Entries hold people's addresses, so they are removed on time, not just ignored. */
+export function brief<T>(ms: number, max: number) {
+  const entries = new Map<string, { value: T; timer: NodeJS.Timeout; until: number }>();
+  const forget = (key: string) => { clearTimeout(entries.get(key)?.timer); entries.delete(key); };
+  return {
+    get(key: string): T | undefined { const e = entries.get(key); if (e && e.until <= Date.now()) { forget(key); return undefined; } return e?.value; },
+    set(key: string, value: T): void {
+      forget(key);
+      while (entries.size >= max) forget(entries.keys().next().value!);
+      entries.set(key, { value, until: Date.now() + ms, timer: setTimeout(() => entries.delete(key), ms).unref() });
+    },
+    get size() { return entries.size; },
+  };
+}
+
 const nextSlot = new Map<string, number>();
 /** Services that just stopped answering. Skipping them briefly keeps one outage from slowing every question down. */
 const resting = new Map<string, number>();
